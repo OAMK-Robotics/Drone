@@ -6,30 +6,32 @@ import threading
 import traceback
 from datetime import datetime, timezone
 
-from paho.mqtt import client as mqtt_module
-
-
-# ---------- MQTT configuration ----------
 import os
 from pathlib import Path
 from dotenv import load_dotenv
 from paho.mqtt import client as mqtt_module
 
+
+# ---------- MQTT configuration ----------
 load_dotenv(Path(__file__).resolve().parent / "mqtt_config.env")
+
 
 MQTT_BROKER = os.environ["BROKER"]
 MQTT_PORT = int(os.environ["PORT"])
 MQTT_USERNAME = os.environ["USERNAME"]
 MQTT_PASSWORD = os.environ["PASSWD"]
 
+
 MQTT_COMMAND_TOPIC = os.environ["TOPIC"]
 MQTT_EVENT_TOPIC = os.environ["EVENT_TOPIC"]
 MQTT_CLIENT_ID = os.environ["DETECTION_CLIENT_ID"]
+
 
 message_id = 1
 mqtt_connected = False
 mission_requested = False
 mission_running = False
+
 
 mission_lock = threading.Lock()
 
@@ -43,6 +45,7 @@ mqtt_client = mqtt_module.Client(
     client_id=MQTT_CLIENT_ID,
     protocol=mqtt_module.MQTTv311,
 )
+
 
 mqtt_client.username_pw_set(
     username=MQTT_USERNAME,
@@ -188,82 +191,110 @@ def run_tello_mission():
 
         tello = Tello(host=TELLO_IP)
         tello.connect()
-        tello.set_speed(10)  # cm/s
+
+        # 10 cm/s is the slowest speed accepted by the Tello SDK.
+        tello.set_speed(10)
 
         log("[CHECK] SDK connection and initial telemetry received")
+        log("[CHECK] Flight speed set to 10 cm/s")
 
         stage = "enabling mission pads"
         log("[CHECK] Enabling mission pads")
         tello.enable_mission_pads()
 
+        # 0 = downward camera only.
+        # Use this if the mission pad is lying flat on the floor.
         stage = "setting mission-pad detection direction"
-        tello.set_mission_pad_detection_direction(2)
-        log("[CHECK] Mission-pad detection configured")
+        tello.set_mission_pad_detection_direction(0)
+        log("[CHECK] Mission-pad detection set to downward camera")
 
         target_found = False
-        last_printed_pad = None
-        pad = None
+        detected_pad = None
 
-        max_search_steps = 5
-        search_step = 0
+        # Each search iteration travels 300 cm:
+        # 70 + 70 + 70 + 70 + 20 = 300 cm.
+        # It then rotates 180 degrees and repeats if no pad is found.
+        max_search_iterations = 2
+        search_iteration = 0
 
         stage = "taking off"
         log("[CHECK] Sending takeoff command")
 
-        # Set before the command because a timeout does not prove
-        # that the drone stayed on the ground.
         takeoff_attempted = True
         tello.takeoff()
 
         log("[CHECK] Takeoff command completed")
         time.sleep(2)
-        
+
         stage = "moving up 70 cm"
         log("[CHECK] Moving up 70 cm")
         tello.move_up(70)
 
-        while not target_found and search_step < max_search_steps:
-            stage = f"reading mission pad at search step {search_step}"
-            pad = tello.get_mission_pad_id()
+        # Give the drone time to stabilize before the first pad check.
+        time.sleep(1)
 
-            # Only log valid mission-pad IDs.
-            valid_pad = isinstance(pad, int) and 1 <= pad <= 8
+        while search_iteration < max_search_iterations:
+            stage = (
+                f"search iteration {search_iteration + 1}/"
+                f"{max_search_iterations}"
+            )
+            log(f"[CHECK] Starting {stage}")
 
-            if valid_pad:
-                log(
-                    f"[CHECK] Search step {search_step}/{max_search_steps}, "
-                    f"pad={pad}"
+            # Move forward in increments and check for a pad after each one.
+            movement_distances = [70, 70, 70, 70, 20]
+
+            for movement_number, distance in enumerate(
+                movement_distances,
+                start=1,
+            ):
+                stage = (
+                    f"search iteration {search_iteration + 1}, "
+                    f"moving forward {distance} cm "
+                    f"({movement_number}/5)"
                 )
+                log(f"[CHECK] {stage}")
+                tello.move_forward(distance)
 
-                # Do not publish a table during pad detection.
-                if pad != last_printed_pad:
-                    last_printed_pad = pad
-            else:
-                # Do not print or publish invalid values.
-                last_printed_pad = None
-
-            if pad == 1 or pad == 3:
-                # The only table publication in the mission.
-                publish("customer-detected", table_id=pad)
-                target_found = True
-
-            else:
-                stage = "moving forward 300 cm"
-                log("[CHECK] Moving forward 300 cm")
-                tello.move_forward(300)
-                
-                tello.rotate_clockwise(180)
-                            
+                # Give the drone time to stabilize after moving.
                 time.sleep(1)
-            search_step += 1
-            time.sleep(0.5)
+
+                # Read the pad several times; a single reading can miss it.
+                for reading in range(5):
+                    pad = tello.get_mission_pad_id()
+
+                    log(
+                        f"[CHECK] Movement {movement_number}/5, "
+                        f"reading {reading + 1}/5, raw pad={pad}"
+                    )
+
+                    if pad == 1 or pad == 3:
+                        if not target_found:
+                            # Publish only the first detected table.
+                            publish("customer-detected", table_id=pad)
+                            target_found = True
+                            detected_pad = pad
+
+                        break
+
+                    time.sleep(0.5)
+
+            # Complete the current iteration before landing.
+            stage = (
+                f"search iteration {search_iteration + 1}, "
+                "rotating 180 degrees"
+            )
+            log("[CHECK] Rotating 180 degrees")
+            tello.rotate_clockwise(180)
+
+            time.sleep(1)
+
+            search_iteration += 1
 
         if target_found:
-            # Log locally instead of publishing the table again.
-            table_id = 2 if pad == 3 else pad
+            table_id = 2 if detected_pad == 3 else detected_pad
             log(
-                f"[CHECK] Table {table_id} found; "
-                "returning and landing"
+                f"[CHECK] Table {table_id} found during mission; "
+                "landing after completing the current search iteration"
             )
         else:
             publish("no-table-found")
@@ -276,13 +307,10 @@ def run_tello_mission():
         log("[CHECK] Landing command completed")
 
     except BaseException as error:
-        # Includes Ctrl+C so an interrupted flight still gets
-        # a best-effort landing attempt.
         log(f"[ERROR] Mission failed during: {stage}")
         log(f"[ERROR] {type(error).__name__}: {error}")
         traceback.print_exc()
 
-        # Attempt landing before any further MQTT activity.
         if (
             tello is not None
             and takeoff_attempted
@@ -354,8 +382,10 @@ try:
 
         time.sleep(0.5)
 
+
 except KeyboardInterrupt:
     log("Stopping Tello MQTT controller")
+
 
 finally:
     mqtt_client.disconnect()
