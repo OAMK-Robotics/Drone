@@ -6,6 +6,7 @@ import threading
 import traceback
 from datetime import datetime, timezone
 
+
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -171,6 +172,40 @@ def publish(event_type, table_id=None, extra_data=None):
         traceback.print_exc()
 
 
+# ---------- Drift correction ----------
+def correct_left_drift(tello, correction_cm=5):
+    """Apply a leftward RC correction.
+
+    Sends the RC command repeatedly because a single RC command may not
+    produce a visible movement.
+    """
+    correction_speed = 10  # cm/s
+    correction_seconds = correction_cm / correction_speed
+    command_interval = 0.2
+
+    try:
+        end_time = time.time() + correction_seconds
+
+        while time.time() < end_time:
+            tello.send_rc_control(
+                +correction_speed,  # leftward velocity
+                0,                  # no forward/backward velocity
+                0,                  # no up/down velocity
+                0                   # no yaw
+            )
+
+            time.sleep(command_interval)
+
+        tello.send_rc_control(0, 0, 0, 0)
+
+        log(
+            f"[CHECK] Applied approximately {correction_cm} cm "
+            "left correction"
+        )
+    except Exception as error:
+        log(f"[ERROR] Left-drift correction failed: {error}")
+        traceback.print_exc()
+
 # ---------- Tello mission ----------
 def run_tello_mission():
     global mission_running
@@ -211,8 +246,8 @@ def run_tello_mission():
         target_found = False
         detected_pad = None
 
-        # Each search iteration travels 300 cm:
-        # 70 + 70 + 70 + 70 + 20 = 300 cm.
+        # Each search iteration travels 250 cm:
+        # 70 + 70 + 70 + 40 = 250 cm.
         # It then rotates 180 degrees and repeats if no pad is found.
         max_search_iterations = 2
         search_iteration = 0
@@ -241,7 +276,7 @@ def run_tello_mission():
             log(f"[CHECK] Starting {stage}")
 
             # Move forward in increments and check for a pad after each one.
-            movement_distances = [70, 70, 70, 70, 20]
+            movement_distances = [70, 70, 70, 40]
 
             for movement_number, distance in enumerate(
                 movement_distances,
@@ -250,7 +285,7 @@ def run_tello_mission():
                 stage = (
                     f"search iteration {search_iteration + 1}, "
                     f"moving forward {distance} cm "
-                    f"({movement_number}/5)"
+                    f"({movement_number}/4)"
                 )
                 log(f"[CHECK] {stage}")
                 tello.move_forward(distance)
@@ -258,12 +293,15 @@ def run_tello_mission():
                 # Give the drone time to stabilize after moving.
                 time.sleep(1)
 
+                # Correct the drone's rightward drift.
+                correct_left_drift(tello, correction_cm=5)
+
                 # Read the pad several times; a single reading can miss it.
                 for reading in range(5):
                     pad = tello.get_mission_pad_id()
 
                     log(
-                        f"[CHECK] Movement {movement_number}/5, "
+                        f"[CHECK] Movement {movement_number}/4, "
                         f"reading {reading + 1}/5, raw pad={pad}"
                     )
 
