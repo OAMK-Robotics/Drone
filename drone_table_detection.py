@@ -28,6 +28,10 @@ MQTT_EVENT_TOPIC = os.environ["EVENT_TOPIC"]
 MQTT_CLIENT_ID = os.environ["DETECTION_CLIENT_ID"]
 
 
+# Event types that must never be sent to the broker.
+SUPPRESSED_EVENTS = ("error", "no-table-found")
+
+
 message_id = 1
 mqtt_connected = False
 mission_requested = False
@@ -129,6 +133,11 @@ def publish(event_type, table_id=None, extra_data=None):
     """Publish an event without allowing MQTT errors to interrupt flight."""
     global message_id
 
+    # Never publish error or no-table events to the broker.
+    if event_type in SUPPRESSED_EVENTS:
+        log(f"[CHECK] Suppressed '{event_type}' event (not published)")
+        return
+
     # Ignore events with invalid table IDs.
     # Events without a table ID are still allowed.
     if table_id is not None:
@@ -181,14 +190,14 @@ def correct_left_drift(tello, correction_cm=5):
     """
     correction_speed = 10  # cm/s
     correction_seconds = correction_cm / correction_speed
-    command_interval = 0.2
+    command_interval = 0.1
 
     try:
         end_time = time.time() + correction_seconds
 
         while time.time() < end_time:
             tello.send_rc_control(
-                +correction_speed,  # leftward velocity
+                -correction_speed,  # negative = left
                 0,                  # no forward/backward velocity
                 0,                  # no up/down velocity
                 0                   # no yaw
@@ -205,6 +214,7 @@ def correct_left_drift(tello, correction_cm=5):
     except Exception as error:
         log(f"[ERROR] Left-drift correction failed: {error}")
         traceback.print_exc()
+
 
 # ---------- Tello mission ----------
 def run_tello_mission():
@@ -238,7 +248,6 @@ def run_tello_mission():
         tello.enable_mission_pads()
 
         # 0 = downward camera only.
-        # Use this if the mission pad is lying flat on the floor.
         stage = "setting mission-pad detection direction"
         tello.set_mission_pad_detection_direction(0)
         log("[CHECK] Mission-pad detection set to downward camera")
@@ -248,7 +257,8 @@ def run_tello_mission():
 
         # Each search iteration travels 250 cm:
         # 70 + 70 + 70 + 40 = 250 cm.
-        # It then rotates 180 degrees and repeats if no pad is found.
+        # If a table is found, the drone lands after that iteration.
+        # If not, it rotates 180 degrees and runs the next iteration.
         max_search_iterations = 2
         search_iteration = 0
 
@@ -275,7 +285,6 @@ def run_tello_mission():
             )
             log(f"[CHECK] Starting {stage}")
 
-            # Move forward in increments and check for a pad after each one.
             movement_distances = [70, 70, 70, 40]
 
             for movement_number, distance in enumerate(
@@ -290,7 +299,6 @@ def run_tello_mission():
                 log(f"[CHECK] {stage}")
                 tello.move_forward(distance)
 
-                # Give the drone time to stabilize after moving.
                 time.sleep(1)
 
                 # Correct the drone's rightward drift.
@@ -316,12 +324,20 @@ def run_tello_mission():
 
                     time.sleep(0.5)
 
-            # Complete the current iteration before landing.
+            # Land after this iteration if a table was found.
+            if target_found:
+                log(
+                    f"[CHECK] Table found in search iteration "
+                    f"{search_iteration + 1}; skipping remaining iterations"
+                )
+                tello.rotate_clockwise(180)    
+                break
+
             stage = (
                 f"search iteration {search_iteration + 1}, "
                 "rotating 180 degrees"
             )
-            log("[CHECK] Rotating 180 degrees")
+            log("[CHECK] No table found; rotating 180 degrees")
             tello.rotate_clockwise(180)
 
             time.sleep(1)
@@ -330,12 +346,9 @@ def run_tello_mission():
 
         if target_found:
             table_id = 2 if detected_pad == 3 else detected_pad
-            log(
-                f"[CHECK] Table {table_id} found during mission; "
-                "landing after completing the current search iteration"
-            )
+            log(f"[CHECK] Table {table_id} found; landing")
         else:
-            publish("no-table-found")
+            log("[CHECK] No table found; nothing published")
 
         stage = "landing"
         log("[CHECK] Sending landing command")
@@ -365,14 +378,7 @@ def run_tello_mission():
         else:
             log("[RECOVERY] No takeoff attempted; skipping landing command")
 
-        publish(
-            "error",
-            extra_data={
-                "message": str(error),
-                "error_type": type(error).__name__,
-                "stage": stage,
-            },
-        )
+        # Errors are logged locally only and are not published to the broker.
 
         if not isinstance(error, Exception):
             raise
