@@ -32,6 +32,15 @@ MQTT_CLIENT_ID = os.environ["DETECTION_CLIENT_ID"]
 SUPPRESSED_EVENTS = ("error", "no-table-found")
 
 
+# ---------- Altitude hold configuration ----------
+# Height above the ground position, measured with the barometer.
+TARGET_HEIGHT_CM = 160
+ALTITUDE_TOLERANCE_CM = 8
+ALTITUDE_MAX_SPEED = 25      # cm/s, maximum vertical RC speed
+ALTITUDE_MIN_SPEED = 10      # cm/s, minimum vertical RC speed
+ALTITUDE_TIMEOUT_S = 12      # maximum time spent on one correction
+
+
 message_id = 1
 mqtt_connected = False
 mission_requested = False
@@ -181,9 +190,72 @@ def publish(event_type, table_id=None, extra_data=None):
         traceback.print_exc()
 
 
+# ---------- Barometer altitude control ----------
+def read_barometer_cm(tello):
+    """Return the barometer reading in cm (absolute height)."""
+    return float(tello.get_barometer())
+
+
+def read_baseline_barometer_cm(tello, samples=10, delay=0.1):
+    """Average several barometer readings to reduce noise."""
+    readings = []
+
+    for _ in range(samples):
+        readings.append(read_barometer_cm(tello))
+        time.sleep(delay)
+
+    return sum(readings) / len(readings)
+
+
+def hold_altitude(tello, target_baro_cm, label="altitude hold"):
+    """Move up or down until the barometer matches the target altitude.
+
+    Uses vertical RC control and always sends a stop command at the end.
+    """
+    end_time = time.time() + ALTITUDE_TIMEOUT_S
+
+    try:
+        while time.time() < end_time:
+            current = read_barometer_cm(tello)
+            error = target_baro_cm - current
+
+            if abs(error) <= ALTITUDE_TOLERANCE_CM:
+                log(
+                    f"[CHECK] {label}: within tolerance "
+                    f"(error {error:.1f} cm)"
+                )
+                return True
+
+            speed = max(
+                ALTITUDE_MIN_SPEED,
+                min(ALTITUDE_MAX_SPEED, int(abs(error) * 0.5)),
+            )
+
+            if error < 0:
+                speed = -speed
+
+            tello.send_rc_control(0, 0, speed, 0)
+            time.sleep(0.1)
+
+        log(f"[CHECK] {label}: timed out before reaching target")
+        return False
+
+    except Exception as error:
+        log(f"[ERROR] Altitude hold failed: {error}")
+        traceback.print_exc()
+        return False
+
+    finally:
+        try:
+            tello.send_rc_control(0, 0, 0, 0)
+            time.sleep(0.5)
+        except Exception:
+            pass
+
+
 # ---------- Drift correction ----------
 def correct_left_drift(tello, correction_cm=5):
-    """Apply a leftward RC correction.
+    """Apply a sideways RC correction.
 
     Sends the RC command repeatedly because a single RC command may not
     produce a visible movement.
@@ -197,7 +269,7 @@ def correct_left_drift(tello, correction_cm=5):
 
         while time.time() < end_time:
             tello.send_rc_control(
-                +correction_speed,  # negative = left
+                +correction_speed,  # positive = right, negative = left
                 0,                  # no forward/backward velocity
                 0,                  # no up/down velocity
                 0                   # no yaw
@@ -209,10 +281,10 @@ def correct_left_drift(tello, correction_cm=5):
 
         log(
             f"[CHECK] Applied approximately {correction_cm} cm "
-            "left correction"
+            "sideways correction"
         )
     except Exception as error:
-        log(f"[ERROR] Left-drift correction failed: {error}")
+        log(f"[ERROR] Drift correction failed: {error}")
         traceback.print_exc()
 
 
@@ -252,6 +324,16 @@ def run_tello_mission():
         tello.set_mission_pad_detection_direction(0)
         log("[CHECK] Mission-pad detection set to downward camera")
 
+        # Record the ground barometer reading before takeoff.
+        stage = "reading ground barometer"
+        ground_baro_cm = read_baseline_barometer_cm(tello)
+        target_baro_cm = ground_baro_cm + TARGET_HEIGHT_CM
+        log(
+            f"[CHECK] Ground barometer: {ground_baro_cm:.1f} cm; "
+            f"target: {target_baro_cm:.1f} cm "
+            f"({TARGET_HEIGHT_CM} cm above ground)"
+        )
+
         target_found = False
         detected_pad = None
 
@@ -271,9 +353,9 @@ def run_tello_mission():
         log("[CHECK] Takeoff command completed")
         time.sleep(2)
 
-        stage = "moving up 42 cm"
-        log("[CHECK] Moving up 42 cm")
-        tello.move_up(42)
+        stage = "climbing to target height"
+        log(f"[CHECK] Climbing to {TARGET_HEIGHT_CM} cm using barometer")
+        hold_altitude(tello, target_baro_cm, "initial climb")
 
         # Give the drone time to stabilize before the first pad check.
         time.sleep(1)
@@ -301,8 +383,15 @@ def run_tello_mission():
 
                 time.sleep(1)
 
-                # Correct the drone's rightward drift.
+                # Correct sideways drift.
                 correct_left_drift(tello, correction_cm=5)
+
+                # Return to the target altitude before reading the pad.
+                stage = (
+                    f"search iteration {search_iteration + 1}, "
+                    f"holding altitude ({movement_number}/4)"
+                )
+                hold_altitude(tello, target_baro_cm, "altitude hold")
 
                 # Read the pad several times; a single reading can miss it.
                 for reading in range(5):
@@ -330,7 +419,7 @@ def run_tello_mission():
                     f"[CHECK] Table found in search iteration "
                     f"{search_iteration + 1}; skipping remaining iterations"
                 )
-                tello.rotate_clockwise(180)    
+                tello.rotate_clockwise(180)
                 break
 
             stage = (
@@ -341,6 +430,8 @@ def run_tello_mission():
             tello.rotate_clockwise(180)
 
             time.sleep(1)
+
+            hold_altitude(tello, target_baro_cm, "altitude hold after turn")
 
             search_iteration += 1
 
@@ -369,6 +460,7 @@ def run_tello_mission():
         ):
             try:
                 log("[RECOVERY] Attempting landing without extra movement")
+                tello.send_rc_control(0, 0, 0, 0)
                 tello.land()
                 landing_confirmed = True
                 log("[RECOVERY] Landing command completed")
