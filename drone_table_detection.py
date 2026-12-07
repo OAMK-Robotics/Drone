@@ -188,7 +188,7 @@ def correct_left_drift(tello, correction_cm=5):
     Sends the RC command repeatedly because a single RC command may not
     produce a visible movement.
     """
-    correction_speed = 10  # cm/s
+    correction_speed = 20  # cm/s
     correction_seconds = correction_cm / correction_speed
     command_interval = 0.1
 
@@ -197,7 +197,7 @@ def correct_left_drift(tello, correction_cm=5):
 
         while time.time() < end_time:
             tello.send_rc_control(
-                -correction_speed,  # negative = left
+                +correction_speed,  # negative = left
                 0,                  # no forward/backward velocity
                 0,                  # no up/down velocity
                 0                   # no yaw
@@ -271,9 +271,9 @@ def run_tello_mission():
         log("[CHECK] Takeoff command completed")
         time.sleep(2)
 
-        stage = "moving up 70 cm"
-        log("[CHECK] Moving up 70 cm")
-        tello.move_up(70)
+        stage = "moving up 42 cm"
+        log("[CHECK] Moving up 42 cm")
+        tello.move_up(42)
 
         # Give the drone time to stabilize before the first pad check.
         time.sleep(1)
