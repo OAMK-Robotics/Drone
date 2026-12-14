@@ -3,7 +3,9 @@ import time
 from datetime import datetime, timezone
 
 
+
 from easygopigo3 import EasyGoPiGo3
+
 
 
 # ---------- MQTT configuration ----------
@@ -13,7 +15,9 @@ from dotenv import load_dotenv
 from paho.mqtt import client as mqtt_module
 
 
+
 load_dotenv(Path(__file__).resolve().parent / "mqtt_config.env")
+
 
 
 MQTT_BROKER = os.environ["BROKER"]
@@ -22,14 +26,25 @@ MQTT_USERNAME = os.environ["USERNAME"]
 MQTT_PASSWORD = os.environ["PASSWD"]
 
 
+
 MQTT_EVENT_TOPIC = os.environ["EVENT_TOPIC"]
 MQTT_CLIENT_ID = os.environ["BUTTON_CLIENT_ID"]
 
 
+
 BUTTON_PORT = "AD1"
+
 
 # Table this button belongs to.
 TABLE_ID = 2
+
+
+# After a signal is sent, further presses are ignored for this many seconds.
+COOLDOWN_SECONDS = 30
+
+# Basic debounce for the physical button, in seconds.
+DEBOUNCE_SECONDS = 0.5
+
 
 
 # ---------- MQTT ----------
@@ -40,18 +55,22 @@ mqtt_client = mqtt_module.Client(
 )
 
 
+
 mqtt_client.username_pw_set(
     username=MQTT_USERNAME,
     password=MQTT_PASSWORD,
 )
 
 
+
 mqtt_connected = False
+
 
 
 
 def on_connect(client, userdata, flags, reason_code, properties):
     global mqtt_connected
+
 
 
     if not reason_code.is_failure:
@@ -63,6 +82,7 @@ def on_connect(client, userdata, flags, reason_code, properties):
 
 
 
+
 def on_disconnect(client, userdata, disconnect_flags, reason_code, properties):
     global mqtt_connected
     mqtt_connected = False
@@ -70,8 +90,10 @@ def on_disconnect(client, userdata, disconnect_flags, reason_code, properties):
 
 
 
+
 mqtt_client.on_connect = on_connect
 mqtt_client.on_disconnect = on_disconnect
+
 
 
 mqtt_client.connect(MQTT_BROKER, MQTT_PORT, keepalive=60)
@@ -79,13 +101,18 @@ mqtt_client.loop_start()
 
 
 
+
 def publish_table_id():
-    """Publish the table ID to the customer-detected topic."""
+    """Publish the table ID to the customer-detected topic.
+
+    Returns True if the message was accepted for sending.
+    """
     payload = {
         "data": {
             "table_id": TABLE_ID
         }
     }
+
 
 
     result = mqtt_client.publish(
@@ -95,10 +122,14 @@ def publish_table_id():
     )
 
 
+
     if result.rc == mqtt_module.MQTT_ERR_SUCCESS:
         print(f"Table {TABLE_ID} published to {MQTT_EVENT_TOPIC}", flush=True)
-    else:
-        print("MQTT table publish failed:", result.rc, flush=True)
+        return True
+
+    print("MQTT table publish failed:", result.rc, flush=True)
+    return False
+
 
 
 
@@ -108,11 +139,17 @@ try:
     button = gpg.init_button_sensor(BUTTON_PORT)
 
 
+
     print(f"Waiting for button press on GoPiGo3 port {BUTTON_PORT}...", flush=True)
+
 
 
     was_pressed = False
     last_press_time = 0
+
+    # Time of the last successful publish; None until the first one.
+    last_publish_time = None
+
 
 
     while True:
@@ -120,23 +157,40 @@ try:
         now = time.monotonic()
 
 
+
         # Detect a new press, with basic debounce
-        if is_pressed and not was_pressed and now - last_press_time > 0.5:
+        if is_pressed and not was_pressed and now - last_press_time > DEBOUNCE_SECONDS:
             last_press_time = now
 
 
-            if mqtt_connected:
-                publish_table_id()
+
+            # Cooldown: ignore presses shortly after a signal was sent.
+            if (
+                last_publish_time is not None
+                and now - last_publish_time < COOLDOWN_SECONDS
+            ):
+                remaining = COOLDOWN_SECONDS - (now - last_publish_time)
+                print(
+                    f"Cooldown active; ignoring press "
+                    f"({remaining:.0f} s remaining)",
+                    flush=True,
+                )
+            elif mqtt_connected:
+                if publish_table_id():
+                    last_publish_time = now
             else:
                 print("MQTT not connected; cannot publish table ID", flush=True)
+
 
 
         was_pressed = is_pressed
         time.sleep(0.05)
 
 
+
 except KeyboardInterrupt:
     print("Stopping GoPiGo3 table button controller", flush=True)
+
 
 
 finally:
