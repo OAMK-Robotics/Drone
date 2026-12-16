@@ -1,0 +1,652 @@
+[
+  {
+    "path": "captures/final_dataset/A_path_01.jpg",
+    "bytes": 14021,
+    "sha256": "1aad50a3ee50ca7fc2ce10de700beba9964308259d5aaa0f82b5d0cdbb68f6f7"
+  },
+  {
+    "path": "captures/final_dataset/A_path_02.jpg",
+    "bytes": 15135,
+    "sha256": "323545c19f32ad6d5dba2c94a9e8e8195f6726e83c871190e676a5d39c3e2adf"
+  },
+  {
+    "path": "captures/final_dataset/A_path_03.jpg",
+    "bytes": 13681,
+    "sha256": "e9d377fd0b27057f26445123427f299ea45c9dc5ed05ad57117e584e233f9c9d"
+  },
+  {
+    "path": "captures/final_dataset/A_path_04.jpg",
+    "bytes": 14821,
+    "sha256": "4d7c9001b8dd3fd963b9dcf536f72be679aacc19278e1bcc53c85d5a1a9ff8af"
+  },
+  {
+    "path": "captures/final_dataset/A_path_05.jpg",
+    "bytes": 13938,
+    "sha256": "b2d8a93e1b1e5704cda97821370f0b316570650f3a7ef5b6237422cb26bf3732"
+  },
+  {
+    "path": "captures/final_dataset/A_path_06.jpg",
+    "bytes": 14398,
+    "sha256": "ecb2e1f668e3724da930aa4a16b108ab8b73b5fb0856539f868bec061e751954"
+  },
+  {
+    "path": "captures/final_dataset/A_path_07.jpg",
+    "bytes": 14275,
+    "sha256": "452e7c282207adcf92b6568a9f733e531d7d409a4804a7eaba534b12a2dd12a1"
+  },
+  {
+    "path": "captures/final_dataset/A_path_08.jpg",
+    "bytes": 14345,
+    "sha256": "fad209a1e41112660c4697173dfc88e836ea199b504a1652609c3d4afb51bbcb"
+  },
+  {
+    "path": "captures/final_dataset/A_path_09.jpg",
+    "bytes": 16135,
+    "sha256": "aa412525831fe67cea47b0f58afe6eb9d972d76db25fa766833d6fa786199568"
+  },
+  {
+    "path": "captures/final_dataset/A_path_10.jpg",
+    "bytes": 16278,
+    "sha256": "cde4f01629592be9d974028121dfaccdeeddd6f8f559c66c8dc9ab046cb6ffcb"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483105486531800_TAKEOFF_M25.png",
+    "bytes": 70653,
+    "sha256": "a3b2fe3c0036839f7006d1471d679f82c4b0a482917bbad761ec6017b2d93c40"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483105639562200_TAKEOFF_M25.png",
+    "bytes": 72075,
+    "sha256": "3d9c86cc89ee272abdbe2bb39d57e086c22700c44bad930d3a58859908758e34"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483105795857800_TAKEOFF_M25.png",
+    "bytes": 74154,
+    "sha256": "6c2f49e9df6cf3dc47e67eaa1e5f03757d0e4b7cc5ef794879f2ed8b79d7ddfc"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483105935801500_TAKEOFF_M25.png",
+    "bytes": 53511,
+    "sha256": "653afedccd3cef6c5e9ac00433493634e2ae723ac0d88f4e693edc7961632313"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483106070146400_TAKEOFF_M25.png",
+    "bytes": 65504,
+    "sha256": "eaf8d85606d6d10be5e4d1c89fd5e22c72170941441210fdceb6644c40da82e5"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483106204081900_TAKEOFF_M25.png",
+    "bytes": 71746,
+    "sha256": "6a16110a047056f56051f7bed3c833d00e4ee51cf6f96303b59bf2385e1394c9"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483106337478400_TAKEOFF_M25.png",
+    "bytes": 73951,
+    "sha256": "4145d4329eb41a5c17cadb9bd3be490274e92a9325416f1735e03a9b53d2c8c2"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483106473608500_TAKEOFF_M25.png",
+    "bytes": 74589,
+    "sha256": "6c803d93fa3cfdea0d8b2f15906bea29fceb62fcc474ef29253ed235db8bbf0a"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483106605606500_TAKEOFF_M25.png",
+    "bytes": 75117,
+    "sha256": "7b82554b76e8ed880298594b1a6cc966b7d40bae4f4333772e9206640f9be188"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483106748642100_TAKEOFF_M25.png",
+    "bytes": 76730,
+    "sha256": "6dca33fd721c2bcafdad96b26245ef1e2cd8c32eef273c31b7e795e326b48fe7"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483106880857900_TAKEOFF_M25.png",
+    "bytes": 77095,
+    "sha256": "e3d878738c6db6cd2188c15646fa4bca0abfa2d2a9d7cfdd1e8aaeb0b1fee3a7"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483107012897400_TAKEOFF_M25.png",
+    "bytes": 57795,
+    "sha256": "abf0b64d83a123da28452a786423c90a0ae78e956bcd920ac2d0cd312cad57fb"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483107164655500_TAKEOFF_M25.png",
+    "bytes": 67820,
+    "sha256": "3a57c71fa617d0c06b503bd1f67010504291060fe9be32d8753098e18f19367e"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483107310508900_TAKEOFF_M25.png",
+    "bytes": 71946,
+    "sha256": "30988fd73e53c53b23f5b5302d761db433b621f76a439f8b0c09cf2394d64856"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483107452570800_TAKEOFF_M25.png",
+    "bytes": 72989,
+    "sha256": "6e6a85d9fbce13d80085b5f8d2ecbd26f7b33a35bd8f05750b1fee4a7ec91f67"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483107590884300_TAKEOFF_M25.png",
+    "bytes": 73391,
+    "sha256": "3f2364651d2b4f463b1b7719bea9715d00282b62b3a00b5fe6ed33a50f5f54a3"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483107731621100_TAKEOFF_M25.png",
+    "bytes": 74650,
+    "sha256": "b9565daaf7b9f54426b8ced145602971b8a3afb518bdd0b03c61d9f345a14c23"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483107871526600_TAKEOFF_M25.png",
+    "bytes": 75019,
+    "sha256": "64315ddff9f5c41974357de701c8b3ee3c93f638736f6056ca77e4b0d0534777"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483108009812700_TAKEOFF_M25.png",
+    "bytes": 59450,
+    "sha256": "021633fca22e811b56753d39e6c364c470000ae7e724d3c4f93aff9317e53cd4"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483108133806800_TAKEOFF_M25.png",
+    "bytes": 67243,
+    "sha256": "a3c9ee5f1dcc752ef5624349f8867c2a683be8c636d01baf4bbf464c979cc725"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483108265429400_TAKEOFF_M25.png",
+    "bytes": 70577,
+    "sha256": "42c056e65487cd4f8d398100f56df063e82704498e43ef932cb5f553dd1535b5"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483108404011800_HOME_HOVER_M25.png",
+    "bytes": 72551,
+    "sha256": "8f550ddf4624454de7876616fd111803c1c6c7252bdb482fb3745b73c36a4939"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483108545253100_HOME_HOVER_M25.png",
+    "bytes": 74104,
+    "sha256": "3ff3ee535ea2cab9ff41a819ec9abeefe76ff985c4952f706327639c35203d66"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483108684105200_HOME_HOVER_M25.png",
+    "bytes": 74523,
+    "sha256": "af7ebede486048f94adb0727da4860f0e2eea9e83577af229a081d418794f720"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483108816198400_HOME_HOVER_M25.png",
+    "bytes": 74825,
+    "sha256": "2d9d52b7b8914c0fed6d6978a3e33f7bc1eb1db214cac2071b694cb7f9ee0f6a"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483108961023500_HOME_HOVER_M25.png",
+    "bytes": 56945,
+    "sha256": "81decb3b4c3295f61e6fd052c23a64ac7548503f86e9de000cf9a56e856bc06f"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483109085205300_HOME_HOVER_M25.png",
+    "bytes": 64031,
+    "sha256": "3fafaad3d0758ce220df1c318e6642ffabddf4f63813deb91fb065003ae011c9"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483109224770100_HOME_HOVER_M25.png",
+    "bytes": 70618,
+    "sha256": "ca7ae0ab6c0f04c73d4f54b1fb4f3eac7fc5e68eeca629d6fccb8fc31415633c"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483109358120900_HOME_HOVER_M25.png",
+    "bytes": 72793,
+    "sha256": "4c4f74e73fa1dd74403184d5e2f9cd1360b024fefacb1b2398df5e9127b14b32"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483109497205100_HOME_HOVER_M25.png",
+    "bytes": 74188,
+    "sha256": "821f15397ecd38a2da6a78b833447c149d4d9ab13b24432a39ea4c4965bbc96a"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483109632611400_HOME_HOVER_M25.png",
+    "bytes": 74635,
+    "sha256": "bee4bb6fd1c2d2eacc2f1819b798ab1601d2135f5ef36ca66ec027ca0659b57b"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483109779625800_HOME_HOVER_M25.png",
+    "bytes": 74118,
+    "sha256": "7089d4159c1f67b3cb6dea5511b8dce46fd27e8fc4df60fea66460e5be26f32d"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483109925266100_HOME_HOVER_M25.png",
+    "bytes": 56407,
+    "sha256": "fa668fd9983c86d9940cf26562efead01879c916c8b8752867252e8f398a875c"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483110064300400_HOME_HOVER_M25.png",
+    "bytes": 64640,
+    "sha256": "1691d9bf9ba83ad8019ca85dd29d029a9152c0a0faca3691205303eba2d3bbfa"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483110179748900_HOME_HOVER_M25.png",
+    "bytes": 69159,
+    "sha256": "ef092304c1c58560c51d3f094642b6ae24f6e851b05b438e90a65c61336c43e2"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483110312014000_HOME_HOVER_M25.png",
+    "bytes": 70183,
+    "sha256": "e87abe55c4be8dec5cfc7a633db3344ad8205c48998f2a734cc76067368b3177"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483110436334100_HOME_HOVER_M25.png",
+    "bytes": 71867,
+    "sha256": "72c691bf354adbbecfad75ad9e7dd0610686d296ca7427e54aaf0efb205c21f0"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483110576387200_HOME_HOVER_M25.png",
+    "bytes": 71834,
+    "sha256": "7485005ee312d6d14e026d2e7fad64c011d92ac4204a65b5e4e29c095f39541f"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483110722564600_HOME_HOVER_M25.png",
+    "bytes": 72235,
+    "sha256": "082fcc94f6316c4b5335f33835b18cc0e08e792e9a6baee3f0f9984c06d73c7d"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483110863763000_HOME_HOVER_M25.png",
+    "bytes": 71484,
+    "sha256": "567484f871cf6c2eb40cd984dc30959bddf13c9f207e0a7af41510ae2f0be147"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483110983132300_HOME_HOVER_M25.png",
+    "bytes": 65086,
+    "sha256": "56b3ba6d41c0cdbfcb628d347575f27aae51f2e5c3e4f4db7ddb6c905b1847cb"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483111126307000_HOME_HOVER_M25.png",
+    "bytes": 74587,
+    "sha256": "a1cfc1eeb488d52341209200f26f2969559d496056ab32adcf430e16a10afdd8"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483111262305200_HOME_HOVER_M25.png",
+    "bytes": 77998,
+    "sha256": "124928bd9cfdec228da2add91202d3c1f1f78036e7fd4d2849c83306053fcdf7"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483111405975400_HOME_HOVER_M25.png",
+    "bytes": 79252,
+    "sha256": "1839c89b0d184a4edfd5a628304f6c00502b06095c0364a282eb0b6ab9b2dc8b"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483111528527900_HOME_HOVER_M25.png",
+    "bytes": 78463,
+    "sha256": "dc323d5e98f2fc7362511941164caffc9272dff248ce2eff49031bff540b7f7e"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483111703342700_HOME_HOVER_M25.png",
+    "bytes": 80598,
+    "sha256": "6b66736a40446a27d0462c21fea1ff504b3f41af0c2c55e84b145ff4a1c29365"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483111841759600_HOME_HOVER_M25.png",
+    "bytes": 83391,
+    "sha256": "72e93f2c007119e8b4de5b3c50696e93ac8a9d2e40595d5f40dfc067259ea09f"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483111982389500_HOME_HOVER_M25.png",
+    "bytes": 63764,
+    "sha256": "e6ccda8938892281a4e4541245a10c2ace59cbce3146fea58714621de0041610"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483112111701100_HOME_HOVER_M25.png",
+    "bytes": 67075,
+    "sha256": "323c725ec9c4e7ad85a9304b36c8f31e57aad2daa8c3c09158e47f5b5ad9e7d8"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483112242537100_HOME_HOVER_M25.png",
+    "bytes": 76847,
+    "sha256": "a2e002a9330faf532f32de0907fb9faa9da5d9440912d53b0a861a0e969a1a9c"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483112365737600_HOME_HOVER_M25.png",
+    "bytes": 77045,
+    "sha256": "1c54ed95f051617d1e88618c2f04888fb9158268581534ff63f2ae429211bd41"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483112496493500_HOME_HOVER_M25.png",
+    "bytes": 78412,
+    "sha256": "abfe31df0c07f317b265623eb32779be34e60c1a51b424d913afd8405ca88ca9"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483112616608900_HOME_HOVER_M25.png",
+    "bytes": 76935,
+    "sha256": "8440a2ff0099212ca3daec52de4d683919ebb3d81f05a199cabc8a5f55e4993c"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483112748266300_HOME_HOVER_M25.png",
+    "bytes": 77479,
+    "sha256": "af1785c1bf77a02b22469c2adad4a15eb5268fa525bbe595b1f5ef422692ecb6"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483112888492600_HOME_HOVER_M25.png",
+    "bytes": 77597,
+    "sha256": "c8c8caa1ba1dbfdc289960f8710fb0e7f941ffc538a2a672acc8932cdea52cc7"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483113028209100_HOME_HOVER_M25.png",
+    "bytes": 69562,
+    "sha256": "9d5123fbd7c17d5ab42ffe066bd4ddb01d2b97af2a90639729adddffa347b5a6"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483113173755000_HOME_HOVER_M25.png",
+    "bytes": 73398,
+    "sha256": "460dce79a291945fc836200a822b04c8ff60f6649693f0b45ae6e39d57900611"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483113309179400_HOME_HOVER_M25.png",
+    "bytes": 74818,
+    "sha256": "a137872f4a3c1c4be6834b56ad1bb178f8f050541eded7eb38941272cc3d3c1e"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483113449622700_HOME_HOVER_M25.png",
+    "bytes": 75964,
+    "sha256": "f785ad0c4ad978830fc1b2379f54bf449da044afd22e603228ce77da85f9a7db"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483113593077700_HOME_HOVER_M25.png",
+    "bytes": 76105,
+    "sha256": "729e161a06f20b1d99e70ba9850775b623b04555292cbb490242e19e5bea5e96"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483113716653100_HOME_HOVER_M25.png",
+    "bytes": 75759,
+    "sha256": "4c3ada6fc19906db70537bd133735afc0330246a3ea961edd27b44b55da39b78"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483113853222400_HOME_HOVER_M25.png",
+    "bytes": 75960,
+    "sha256": "be44adca74fccbc7244272ff7b4957cdfd1eae22d8d28f879c069038c206401d"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483113982119900_HOME_HOVER_M25.png",
+    "bytes": 64962,
+    "sha256": "e063a56a7d63694b36ea94ebdc4da416a24cf6a12967218dfdce6d0b97e8fbde"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483114126353500_HOME_HOVER_M25.png",
+    "bytes": 68320,
+    "sha256": "5545058dccea22df7311fed435522de74826ba49f9e1dc8c387280235460821f"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261202_164055/483114263536700_HOME_HOVER_M25.png",
+    "bytes": 70889,
+    "sha256": "101ab18d03de200a055513b0644e0e30b9c434473c914c93b9e6aeb3dbddd02e"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261204_153328/651902160191600_HOME_HOVER_MISS.png",
+    "bytes": 77959,
+    "sha256": "a9f48a3a6eb3848cb89d9342be2f3efb76f86dec17d618fc53fc8a84a4d76f73"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079969350332900_HOME_HOVER_M25.png",
+    "bytes": 84962,
+    "sha256": "aed6ea87b0015468c35c8fcee7324b003e3391a1cd7b794fe2fbacd5fc87fdb0"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079969555808800_HOME_HOVER_M25.png",
+    "bytes": 87875,
+    "sha256": "a495493eb37840d7bde165a6572667432c812f9d3663463351a9b7ddd237b6dc"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079969777825100_HOME_HOVER_M25.png",
+    "bytes": 86741,
+    "sha256": "2313c42fba2e85e0f8182cd5ae4c17447f50784f2f86fb757693803115584cac"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079969983117200_HOME_HOVER_M25.png",
+    "bytes": 88456,
+    "sha256": "fb7325db0a07a41f098dd8d8af723aac2757d481b84f5d5f207e37fab44c4147"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079970203348800_HOME_HOVER_M25.png",
+    "bytes": 71670,
+    "sha256": "a9356dfe0c97330ec19be3374d248f719646d511ac5c86711dc66dc6abf7dd2e"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079970414825700_HOME_HOVER_M25.png",
+    "bytes": 85546,
+    "sha256": "b7ad076fb2d719c9093c10f16f30627bba2fa36735b990bf58b39f7e9347049f"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079970626487100_HOME_HOVER_M25.png",
+    "bytes": 86576,
+    "sha256": "980bdc83651f5d4afd1f595b6587a835b632cf36bcf136fca787ca948c038bf5"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079970829503700_HOME_HOVER_M25.png",
+    "bytes": 87871,
+    "sha256": "94370f7049e36c6985c01d6bbce2a761d4dab8ee5476df0b926fabf495555222"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079971042900500_HOME_HOVER_M25.png",
+    "bytes": 89571,
+    "sha256": "47de5436268c61f7cc87317f2f108768d6982a649850701651e1243ea4c2255a"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079971266874500_HOME_HOVER_MISS.png",
+    "bytes": 74204,
+    "sha256": "da02bc3fe3a375ae74bd6e6d3c0ad00f22c2fdea93a29ff3c0a35407aa5d946a"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079971508853200_HOME_HOVER_MISS.png",
+    "bytes": 81753,
+    "sha256": "12cceda9e3429f4333273f0cf9c6d016e8baf3ff27594bbddea1d0517e9c0792"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_142820/1079971727431600_HOME_HOVER_MISS.png",
+    "bytes": 86074,
+    "sha256": "85d2573cd6a53d77566b7b58f4fd1ee26867ee8c9d1d84d22b41cdfef3ce7502"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_151748/1082946782525500_HOME_HOVER_MISS.png",
+    "bytes": 84603,
+    "sha256": "9c5a7e37fef2e902fa64934f539fd746ba3180eecbae9f5e5b622e1a1cc1af35"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_151748/1082946968770600_HOME_HOVER_MISS.png",
+    "bytes": 86291,
+    "sha256": "ed60a1aea452cc34176481867221aed9b909b7aacd72f0c75df173776a9fe7d7"
+  },
+  {
+    "path": "captures/mission_pad_flight_20261209_151748/1082947171315000_HOME_HOVER_MISS.png",
+    "bytes": 89359,
+    "sha256": "a6bce9e64f0a25f08cfb59d79f4218fd8c897de68897a9c869a27ddfbfda167f"
+  },
+  {
+    "path": "mission_pad_flight_20261209_102443.csv",
+    "bytes": 7589,
+    "sha256": "308c0c3d354e21571f71e53003d46968cd35390e1c14fa4289ca96853ab03e98"
+  },
+  {
+    "path": "mission_pad_flight_20261209_103016.csv",
+    "bytes": 7022,
+    "sha256": "3383e06c5ea494b3d492ae5bab0b483c844708c39e10dc86cd0277d13980afd6"
+  },
+  {
+    "path": "mission_pad_flight_20261209_103810.csv",
+    "bytes": 5488,
+    "sha256": "3fce05f9de26657c42991723f400b7e78433593bc4006634660299310bc32281"
+  },
+  {
+    "path": "mission_pad_flight_20261209_105602.csv",
+    "bytes": 4872,
+    "sha256": "50146a4b3da13b1cd42ef827ac17c3c8106d0937dc2c776fc7709247c44fc882"
+  },
+  {
+    "path": "mission_pad_flight_20261209_134706.csv",
+    "bytes": 6682,
+    "sha256": "f77d3472a0cd92d7574ce09b7fb733cb9f782e1c438ee96b6f424ff39ce67b27"
+  },
+  {
+    "path": "mission_pad_flight_20261209_142702.csv",
+    "bytes": 3819,
+    "sha256": "46c240e9ccb36d77905d76db5b4fa39a8cac8899fb2d05c3f87ab1b72048749a"
+  },
+  {
+    "path": "mission_pad_flight_20261209_142738.csv",
+    "bytes": 3981,
+    "sha256": "031ebfc1251e133ac0086aeae013942437a5424ad31638d1b423f7c78ec67440"
+  },
+  {
+    "path": "mission_pad_flight_20261209_142820.csv",
+    "bytes": 3819,
+    "sha256": "e68c58fb573f0cc5ac528b6d1a68afce8446866d1cde3bb7922ee4c2c3f61112"
+  },
+  {
+    "path": "mission_pad_flight_20261209_151748.csv",
+    "bytes": 6615,
+    "sha256": "bbd6b5f35b9b62be1cdfbabf9ca13570b9166f8f1f8118cbe018e08d991c477b"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_102443.csv",
+    "bytes": 17108,
+    "sha256": "3f93449464eb661298efc345c4874bb91425ecf39665d2c2b148ec6ff6e4bdae"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_103016.csv",
+    "bytes": 16013,
+    "sha256": "305242151043878c68b9dea395d383627850519def721d16e1e0a1d591b31f14"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_103810.csv",
+    "bytes": 8960,
+    "sha256": "ac6151f6cd444601910dc4acb3c2446d8fa8559a3743e7d5255b0ae2c716f94f"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_105602.csv",
+    "bytes": 9356,
+    "sha256": "0276a86a77a4bc9362beeeb0c1a8761e5e03012550935976cb2b11b85fb48855"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_134607.csv",
+    "bytes": 81,
+    "sha256": "00d8a90950383963785daba03a1dc5175c9a23d78aa3b6418e58cc0abec6a9fc"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_134706.csv",
+    "bytes": 14983,
+    "sha256": "232aeae50aeec24ef7451caf066309b5f245f58355ec21794983735394f4438f"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_142702.csv",
+    "bytes": 6869,
+    "sha256": "632ce2ee3dc701994596c2ffabf1daf048d143d6f3649db5590dc0835e9577df"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_142738.csv",
+    "bytes": 6634,
+    "sha256": "16b16ea4c6b65b5f01a5a2d5e24bf8ad83ebd5a289604fdbc4fb1dc2779dc51f"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_142820.csv",
+    "bytes": 7284,
+    "sha256": "99341f37969bb9feda61c7498027801cfe850607f6f439773ce2e0fb8ff87553"
+  },
+  {
+    "path": "raw_telemetry_mission_pad_flight_20261209_151748.csv",
+    "bytes": 11121,
+    "sha256": "1a95defc5f4ab443b41dc63359a53cc90ee093ed77aefb18f61c9c3f1ce8024b"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_102443.csv",
+    "bytes": 35,
+    "sha256": "1467a805467f089d623fd101e9a6dcbffa20a0177f687610ec957ab8ce698728"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_103016.csv",
+    "bytes": 35,
+    "sha256": "1467a805467f089d623fd101e9a6dcbffa20a0177f687610ec957ab8ce698728"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_103810.csv",
+    "bytes": 436,
+    "sha256": "34d9755fc4f2c5872f18165765e9e30829e2e707bb96d61620fe55ebe917a0c9"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_105602.csv",
+    "bytes": 279,
+    "sha256": "beeeefdb91eb4ec68287c991cbf27a9f4a16a48346383e65c729a56ffde28af1"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_134607.csv",
+    "bytes": 35,
+    "sha256": "1467a805467f089d623fd101e9a6dcbffa20a0177f687610ec957ab8ce698728"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_134706.csv",
+    "bytes": 35,
+    "sha256": "1467a805467f089d623fd101e9a6dcbffa20a0177f687610ec957ab8ce698728"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_142702.csv",
+    "bytes": 287,
+    "sha256": "53204914c99feb73e25a0369a9f46005dabd8e1557dd9f20838f00e7ce5fe634"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_142738.csv",
+    "bytes": 241,
+    "sha256": "8773290f04bd676a6ba2eb6a1d7f879e2f258537d4cb5a9a40775188727eef91"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_142820.csv",
+    "bytes": 807,
+    "sha256": "aea3eedd73b3a040abb04cfb216e738c4aecd16a948cd6a7b9fa24b7b8d10e85"
+  },
+  {
+    "path": "rc_events_mission_pad_flight_20261209_151748.csv",
+    "bytes": 248,
+    "sha256": "c295b1d88b67b4cb5bbce93d8b9767640bc8b7ec3f24f7448ab59a4eb1117318"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_102443.csv",
+    "bytes": 6715,
+    "sha256": "a89f44c1e89a35e17b375ebcd94f02fafd9aeff60170e8f89a3b482c6b143ac0"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_103016.csv",
+    "bytes": 8187,
+    "sha256": "d40d973d88b96e46cefc50970b3b69d7c303382d86429f7620ca2dc18403b06d"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_103810.csv",
+    "bytes": 674,
+    "sha256": "bf64d2dbbf3173fe7ab7584bc17d3df3256fe5bc8790da0e983be0781eabec5c"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_105602.csv",
+    "bytes": 3949,
+    "sha256": "23e59171282fe353cd94dd6a268245b3dfd5826fc847fe10ecf314e22a1d792a"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_134607.csv",
+    "bytes": 57,
+    "sha256": "e787f679ad0862083b4235157404252fe3ee089831d2ee7052b1581d431a3795"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_134706.csv",
+    "bytes": 8188,
+    "sha256": "bc702beda3c9eb61def3f7f41f9ac611f7188450fcddca57ec061cece4e8cb66"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_142702.csv",
+    "bytes": 2606,
+    "sha256": "fc03b0a63a7943c7c547b3b2fa81c8baea98b5632c8f0d18eaa8bdfabf360d07"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_142738.csv",
+    "bytes": 1983,
+    "sha256": "456fd4ff0bd9d11280045d18bc9a60638f6625867b09b22ca2a372f83877eb1a"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_142820.csv",
+    "bytes": 2596,
+    "sha256": "af1b3f3f99992aea709cb016f705fab4a22656d03304e57baba70af306ff7a71"
+  },
+  {
+    "path": "visual_events_mission_pad_flight_20261209_151748.csv",
+    "bytes": 4280,
+    "sha256": "ea3e84c4552792a03d186dc47a25e1f8f4c644401047552b450d286427f24271"
+  }
+]
